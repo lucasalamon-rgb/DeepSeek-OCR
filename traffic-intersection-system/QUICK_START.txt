@@ -1,0 +1,70 @@
+╔════════════════════════════════════════════════════════════════╗
+║         TRAFFIC INTERSECTION CONTROL SYSTEM - QUICK START      ║
+╚════════════════════════════════════════════════════════════════╝
+
+📦 WHAT YOU NEED:
+   - Arduino Uno board
+   - 6 LEDs (2 red, 2 yellow, 2 green)
+   - 6 x 220Ω resistors
+   - Breadboard + jumper wires
+   - USB cable
+
+🔌 WIRING (see CIRCUIT_WIRING.md for details):
+
+   North-South Traffic Light:
+   • Red LED    → 220Ω → Pin 13 → Ground
+   • Yellow LED → 220Ω → Pin 12 → Ground
+   • Green LED  → 220Ω → Pin 11 → Ground
+
+   East-West Traffic Light:
+   • Red LED    → 220Ω → Pin 10 → Ground
+   • Yellow LED → 220Ω → Pin 9  → Ground
+   • Green LED  → 220Ω → Pin 8  → Ground
+
+⚡ SETUP:
+   1. Wire the circuit following the pin diagram above
+   2. Open Arduino IDE
+   3. Load traffic_intersection.ino
+   4. Select Tools → Board → Arduino Uno
+   5. Select Tools → Port → (Your Arduino Port)
+   6. Click Upload (→ button)
+
+🚦 OPERATION:
+   The system automatically cycles through:
+   • NS Green (5s) → NS Yellow (2s) → All Red (1s)
+   • EW Green (5s) → EW Yellow (2s) → All Red (1s)
+   • Repeats...
+
+📊 MONITORING:
+   Open Serial Monitor (Ctrl+Shift+M) at 9600 baud to see
+   real-time phase information.
+
+⚙️  CUSTOMIZATION:
+   Edit these values in the .ino file:
+   • GREEN_TIME = 5000      (green light duration in ms)
+   • YELLOW_TIME = 2000     (yellow light duration in ms)
+   • ALL_RED_TIME = 1000    (safety buffer in ms)
+
+🐛 TROUBLESHOOTING:
+   LED not lighting?
+   → Check polarity (long leg = positive)
+   → Verify resistor connections
+   → Test with multimeter
+
+   Wrong sequence?
+   → Verify pin numbers match code
+   → Check Serial Monitor output
+
+   Code won't upload?
+   → Check USB connection
+   → Verify correct board/port selected
+   → Close Serial Monitor before uploading
+
+📚 MORE INFO:
+   • Complete guide: README.md
+   • Wiring details: CIRCUIT_WIRING.md
+   • Circuit reference: assets/circuit_diagram.png
+
+═══════════════════════════════════════════════════════════════════
+Ready to go? Connect your Arduino and upload the code!
+═══════════════════════════════════════════════════════════════════

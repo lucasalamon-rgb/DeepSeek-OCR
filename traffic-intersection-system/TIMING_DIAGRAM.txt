@@ -1,0 +1,99 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    TRAFFIC INTERSECTION TIMING DIAGRAM                     ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+LEGEND:  🔴 RED    🟡 YELLOW    🟢 GREEN    ⚫ OFF
+
+═══════════════════════════════════════════════════════════════════════════
+
+NORTH-SOUTH TRAFFIC LIGHT:
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Phase:    1         2        3         4         5        6       LOOP  │
+│ Time:   5 sec     2 sec    1 sec    5 sec     2 sec    1 sec           │
+├─────────────────────────────────────────────────────────────────────────┤
+│ RED:    ⚫⚫⚫⚫⚫   ⚫⚫⚫⚫⚫   🔴🔴🔴   🔴🔴🔴🔴🔴   🔴🔴🔴🔴🔴   🔴🔴🔴   →   │
+│ YELLOW: ⚫⚫⚫⚫⚫   🟡🟡🟡🟡🟡   ⚫⚫⚫   ⚫⚫⚫⚫⚫   ⚫⚫⚫⚫⚫   ⚫⚫⚫   →   │
+│ GREEN:  🟢🟢🟢🟢🟢   ⚫⚫⚫⚫⚫   ⚫⚫⚫   ⚫⚫⚫⚫⚫   ⚫⚫⚫⚫⚫   ⚫⚫⚫   →   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+EAST-WEST TRAFFIC LIGHT:
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Phase:    1         2        3         4         5        6       LOOP  │
+│ Time:   5 sec     2 sec    1 sec    5 sec     2 sec    1 sec           │
+├─────────────────────────────────────────────────────────────────────────┤
+│ RED:    🔴🔴🔴🔴🔴   🔴🔴🔴🔴🔴   🔴🔴🔴   ⚫⚫⚫⚫⚫   ⚫⚫⚫⚫⚫   🔴🔴🔴   →   │
+│ YELLOW: ⚫⚫⚫⚫⚫   ⚫⚫⚫⚫⚫   ⚫⚫⚫   ⚫⚫⚫⚫⚫   🟡🟡🟡🟡🟡   ⚫⚫⚫   →   │
+│ GREEN:  ⚫⚫⚫⚫⚫   ⚫⚫⚫⚫⚫   ⚫⚫⚫   🟢🟢🟢🟢🟢   ⚫⚫⚫⚫⚫   ⚫⚫⚫   →   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════
+
+DETAILED PHASE BREAKDOWN:
+
+┌─────────┬────────────────┬────────────────┬─────────────┬──────────────┐
+│ Phase # │ Duration       │ North-South    │ East-West   │ Description  │
+├─────────┼────────────────┼────────────────┼─────────────┼──────────────┤
+│    1    │ 5000ms (5s)    │ 🟢 GREEN       │ 🔴 RED      │ NS traffic   │
+│         │                │                │             │ flows        │
+├─────────┼────────────────┼────────────────┼─────────────┼──────────────┤
+│    2    │ 2000ms (2s)    │ 🟡 YELLOW      │ 🔴 RED      │ NS prepare   │
+│         │                │                │             │ to stop      │
+├─────────┼────────────────┼────────────────┼─────────────┼──────────────┤
+│    3    │ 1000ms (1s)    │ 🔴 RED         │ 🔴 RED      │ SAFETY       │
+│         │                │                │             │ BUFFER       │
+├─────────┼────────────────┼────────────────┼─────────────┼──────────────┤
+│    4    │ 5000ms (5s)    │ 🔴 RED         │ 🟢 GREEN    │ EW traffic   │
+│         │                │                │             │ flows        │
+├─────────┼────────────────┼────────────────┼─────────────┼──────────────┤
+│    5    │ 2000ms (2s)    │ 🔴 RED         │ 🟡 YELLOW   │ EW prepare   │
+│         │                │                │             │ to stop      │
+├─────────┼────────────────┼────────────────┼─────────────┼──────────────┤
+│    6    │ 1000ms (1s)    │ 🔴 RED         │ 🔴 RED      │ SAFETY       │
+│         │                │                │             │ BUFFER       │
+└─────────┴────────────────┴────────────────┴─────────────┴──────────────┘
+
+Total Cycle Time: 16 seconds (16000ms)
+
+═══════════════════════════════════════════════════════════════════════════
+
+SAFETY FEATURES:
+
+  ✓ All-Red Phase: 1 second buffer between direction changes
+  ✓ No Simultaneous Green: Only one direction has green light at a time
+  ✓ Yellow Warning: 2 seconds warning before red light
+  ✓ Predictable Timing: Consistent cycle for driver expectations
+
+═══════════════════════════════════════════════════════════════════════════
+
+CUSTOMIZATION EXAMPLES:
+
+  Rush Hour Mode (Longer Green):
+  const int GREEN_TIME = 10000;     // 10 seconds
+  const int YELLOW_TIME = 2000;     // 2 seconds
+  const int ALL_RED_TIME = 1000;    // 1 second
+  → Total Cycle: 26 seconds
+
+  Residential Area (Shorter Cycle):
+  const int GREEN_TIME = 3000;      // 3 seconds
+  const int YELLOW_TIME = 1500;     // 1.5 seconds
+  const int ALL_RED_TIME = 500;     // 0.5 seconds
+  → Total Cycle: 10 seconds
+
+  Extra Safe Mode (Longer Buffer):
+  const int GREEN_TIME = 5000;      // 5 seconds
+  const int YELLOW_TIME = 3000;     // 3 seconds
+  const int ALL_RED_TIME = 2000;    // 2 seconds
+  → Total Cycle: 20 seconds
+
+═══════════════════════════════════════════════════════════════════════════
+
+REAL-WORLD TRAFFIC LIGHT TIMING (Reference):
+
+  Urban Intersection:       Green: 30-60s, Yellow: 3-5s
+  Suburban Intersection:    Green: 20-40s, Yellow: 3-4s
+  School Zone:              Green: 15-30s, Yellow: 3s
+  Highway Off-Ramp:         Green: 40-90s, Yellow: 4-5s
+
+  Note: This Arduino project uses shorter times for demonstration purposes.
+
+═══════════════════════════════════════════════════════════════════════════
